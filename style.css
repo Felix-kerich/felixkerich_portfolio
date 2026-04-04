@@ -534,25 +534,29 @@ input[type=checkbox] {
 }
 
 .card {
-    perspective: 150rem;
-    -moz-perspective: 150rem;
     position: relative;
-    height: 37rem;
-    color: #777;
+    color: #2c3e50;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.12);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.18);
 }
 
 .card__side {
-    height: 37rem;
+    height: auto;
     font-weight: 700;
-    transition: all .8s ease;
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: relative;
     width: 100%;
     backface-visibility: hidden;
-    border-radius: 3px;
-    overflow: hidden;
-    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.15);
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
 }
 
 .card__side--front {
@@ -560,78 +564,98 @@ input[type=checkbox] {
 }
 
 .card__side--back {
-    transform: rotateY(180deg);
+    transform: none;
+    background: #f8fbff;
+    border-top: 1px solid #e8eef7;
 }
 
 .card__side--back-1 {
-    background-image: linear-gradient(to right bottom, #4c9e9e, #0ef);
+    background-image: none;
 }
 
 .card__side--back-2 {
-    background-image: linear-gradient(to right bottom, #7ed56f, #28b485);
+    background-image: none;
 }
 
 .card__side--back-3 {
-    background-image: linear-gradient(to right bottom, #2998ff, #5643fa);
+    background-image: none;
 }
 .card__side--back-4 {
-    background-image: linear-gradient(to right bottom, #4c9e9e, #0ef);
+    background-image: none;
 }
 .card__side--back-5 {
-    background-image: linear-gradient(to right bottom, #7ed56f, #28b485);
+    background-image: none;
 }
 .card__side--back-6{
-    background-image: linear-gradient(to right bottom, #2998ff, #5643fa);
+    background-image: none;
 }
 
 .card:hover .card__side--front {
-    transform: rotateY(-180deg);
+    transform: none;
 }
 
 .card:hover .card__side--back {
-    transform: rotateY(0);
+    transform: none;
 }
 
 .card__picture {
     background-size: cover;
-    height: 23rem;
-    background-blend-mode: screen;
-    border-top-left-radius: 3px;
-    border-top-right-radius: 3px;
-    -webkit-clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
-    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    background-position: center;
+    height: 18rem;
+    background-blend-mode: normal;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    -webkit-clip-path: none;
+    clip-path: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
 }
 
 .card__picture-1 {
-    background-image: linear-gradient(to right bottom, #4c9e9e, #0ef), url(./images/Screenshot\ from\ 2023-05-11\ 09-45-45.png);
+    background-image: linear-gradient(135deg, #0f766e, #06b6d4);
 }
 
 .card__picture-2 {
-    background-image: linear-gradient(to right bottom, #7ed56f, #28b485), url(./images/Screenshot\ from\ 2023-05-11\ 09-44-37.png);
+    background-image: linear-gradient(135deg, #15803d, #22c55e);
 }
 
 .card__picture-3 {
-    background-image: linear-gradient(to right bottom, #2998ff, #5643fa), url(./images/restaurant.jpg);
+    background-image: linear-gradient(135deg, #1d4ed8, #7c3aed);
 }
 .card__picture-4{
-    background-image: linear-gradient(to right bottom, #4c9e9e, #0ef), url(./images/delani.png);
+    background-image: linear-gradient(135deg, #0f766e, #0ea5e9);
 }
 .card__picture-5 {
-    background-image: linear-gradient(to right bottom, #7ed56f, #28b485), url(./images/eoszidi.png);
+    background-image: linear-gradient(135deg, #166534, #10b981);
 }
 .card__picture-6 {
-    background-image: linear-gradient(to right bottom, #2998ff, #5643fa), url(./images/halisi.png);
+    background-image: linear-gradient(135deg, #1e40af, #9333ea);
+}
+
+.card__picture-label {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    padding: .7rem 1.2rem;
 }
 .card__heading {
-    font-size: 2.8rem;
-    font-weight: 300;
-    text-transform: uppercase;
-    color: #fff;
-    position: absolute;
-    top: 13rem;
-    right: 2rem;
-    width: 73%;
-    text-align: right;
+    font-size: 2rem;
+    font-weight: 600;
+    text-transform: none;
+    color: #1f242d;
+    position: static;
+    width: 100%;
+    text-align: left;
+    padding: 1.6rem 2rem .4rem;
+    margin: 0;
 }
 
 .card__heading--span {
@@ -641,19 +665,25 @@ input[type=checkbox] {
 }
 
 .card__heading--span--1 {
-    background-image: linear-gradient(to right bottom, rgba(76, 158, 158, 0.85), rgba(0, 238, 255, 0.85));
+    background-image: none;
+    color: inherit;
+    padding: 0;
 }
 
 .card__heading--span--2 {
-    background-image: linear-gradient(to right bottom, rgba(126, 213, 111, 0.85), rgba(40, 180, 133, 0.85));
+    background-image: none;
+    color: inherit;
+    padding: 0;
 }
 
 .card__heading--span--3 {
-    background-image: linear-gradient(to right bottom, rgba(41, 152, 255, 0.85), rgba(86, 67, 250, 0.85));
+    background-image: none;
+    color: inherit;
+    padding: 0;
 }
 
 .card__details {
-    padding: 3rem;
+    padding: .6rem 2rem 1.8rem;
 }
 
 .card__details ul {
@@ -668,7 +698,10 @@ input[type=checkbox] {
     padding: 1rem;
 }
 .card__details-paragraph{
-    font-size: 1.2rem;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #2c3e50;
+    margin: 0;
 }
 
 .card__details ul li:not(:last-child) {
@@ -676,29 +709,49 @@ input[type=checkbox] {
 }
 
 .card__cta {
-    position: absolute;
-    transform-box: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    text-align: center;
+    position: static;
+    transform: none;
+    width: 100%;
+    text-align: left;
+    padding: 1.2rem 2rem 2rem;
 }
 
 .card__price-box {
-    text-align: center;
-    margin-bottom: 8rem;
-    color: #fff;
+    text-align: left;
+    margin-bottom: 1.2rem;
+    color: #2c3e50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+}
+
+.card__price-box p {
+    margin: 0;
 }
 
 .card__price-only {
-    font-size: 1.4rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: .04em;
     text-transform: uppercase;
+    background: #e8f4ff;
+    color: #2062a0;
+    padding: .45rem .8rem;
+    border-radius: 999px;
 }
 
 .card__price-value {
-    font-size: 6rem;
-    font-weight: 100;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.card .btn--white {
+    background-color: #0ef;
+    color: #1f242d;
+    box-shadow: none;
+    border-radius: 24px;
+    padding: 10px 20px;
 }
 
 .story-blog{
